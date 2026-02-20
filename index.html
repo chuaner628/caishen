@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>德赫亚给您拜年</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: sans-serif; background: linear-gradient(135deg, #b30000, #ff4d00); height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center; color: #ffd700; }
+  .cover { text-align: center; z-index: 10; }
+  .btn { width: 140px; height: 140px; background: #ffd700; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto; font-size: 50px; color: #d00; font-weight: bold; border: 5px solid #fff; box-shadow: 0 0 30px rgba(255,215,0,0.6); animation: p 1.5s infinite; cursor: pointer; }
+  @keyframes p { 0%, 100% {transform: scale(1);} 50% {transform: scale(1.1);} }
+  .content { display: none; text-align: center; animation: f 1s; z-index: 5; }
+  @keyframes f { from {opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+  h1 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px #000; }
+  p { font-size: 1.2rem; line-height: 1.6; margin: 10px 0; color: #fff; }
+  .coin { position: absolute; top: -20px; width: 15px; height: 15px; background: #ffd700; border-radius: 50%; animation: fall linear forwards; }
+  @keyframes fall { to {transform: translateY(110vh) rotate(360deg);} }
+</style>
+</head>
+<body>
+  <div id="cover" class="cover">
+    <div class="btn" onclick="openGift()">财</div>
+    <p style="margin-top:30px; font-size:22px; font-weight:bold;">点击接财神</p>
+  </div>
+  <div id="content" class="content">
+    <div style="font-size:60px; margin-bottom:10px;">💰</div>
+    <h1>正月初五</h1>
+    <p>财神下凡，金银满屋</p>
+    <p style="color:#ffd700; font-size:1.4rem; font-weight:bold; margin:20px 0;">五路财神进家门<br>一年四季赚大钱</p>
+    <p style="margin-top:30px; font-size:1.1rem; color:#ffd700;">— 德赫亚 敬上 —</p>
+  </div>
+<script>
+  function openGift() {
+    document.getElementById('cover').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+    setInterval(() => {
+      const c = document.createElement('div');
+      c.className = 'coin';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.animationDuration = Math.random() * 2 + 2 + 's';
+      if(Math.random() > 0.5) { c.style.backgroundColor = '#ff4500'; c.style.borderRadius = '0'; }
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, 100);
+  }
+</script>
+</body>
+</html>
